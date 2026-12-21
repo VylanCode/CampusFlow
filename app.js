@@ -4,8 +4,8 @@
   const $$ = (s, root=document) => [...root.querySelectorAll(s)];
   const STORE = "campusflow-demo-v1";
   // Add your Supabase Project URL and anon/public key here (never use a service_role key).
-  const SUPABASE_URL = "YOUR_SUPABASE_PROJECT_URL";
-  const SUPABASE_ANON_KEY = "YOUR_SUPABASE_ANON_KEY";
+  const SUPABASE_URL = "https://bxhapxxnbpdwlpohkjga.supabase.co";
+  const SUPABASE_ANON_KEY = "sb_publishable__ZUrYWzQ4Xo6KNQlBAi6ag_Gse0Y0jJ";
   let supabaseClient = null, currentUser = null, authMode = "signup", cloudSaveTimer = null;
   const seed = {
     tasks: [
@@ -149,7 +149,7 @@
     try{
       if(authMode==="signup"){
         const name=$("#authName").value.trim();
-        const {data,error}=await supabaseClient.auth.signUp({email,password,options:{data:{full_name:name}}});
+        const {data,error}=await supabaseClient.auth.signUp({email,password,options:{data:{full_name:name},emailRedirectTo:window.location.origin}});
         if(error)throw error;
         if(data.session){
           currentUser=data.user;
