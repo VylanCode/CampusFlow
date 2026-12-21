@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0f766e">
+  <meta name="description" content="CampusFlow student navigation and gestures practical project.">
+  <title>CampusFlow — Mobile Navigation and Gestures</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div id="app" class="app-shell">
+    <header class="topbar">
+      <button class="brand" data-action="home" aria-label="CampusFlow home">
+        <span class="brand-mark" aria-hidden="true">C</span><span>CampusFlow</span>
+      </button>
+      <div class="topbar-right">
+        <span class="date-label" id="todayLabel"></span>
+        <button class="icon-button theme-quick" id="themeQuick" aria-label="Toggle colour theme" title="Toggle theme">◐</button>
+      </div>
+    </header>
+    <main id="main" tabindex="-1">
+      <section id="onboarding" class="onboarding screen hidden" aria-label="Welcome and onboarding">
+        <div class="onboard-top"><span class="eyebrow">YOUR CAMPUS, IN FLOW</span><button class="text-button" id="skipOnboarding">Skip</button></div>
+        <div class="onboard-content" id="onboardContent">
+          <div class="onboard-visual" id="onboardVisual" aria-hidden="true"><span class="visual-orbit orbit-one"></span><span class="visual-orbit orbit-two"></span><span class="visual-symbol">⌖</span></div>
+          <div class="onboard-copy"><span class="step-count" id="stepCount">01 / 03</span><h1 id="onboardTitle">Find your way around campus.</h1><p id="onboardText">Your classes, campus updates and daily plans — all in one calm, connected space.</p></div>
+        </div>
+        <div class="onboard-footer"><div class="dots" id="onboardDots" aria-label="Onboarding progress"></div><div class="onboard-actions"><button class="button button-ghost" id="prevOnboard">Previous</button><button class="button button-primary" id="nextOnboard">Next</button></div></div>
+      </section>
+      <section id="content" class="screen">
+        <div id="view"></div>
+      </section>
+    </main>
+    <nav class="bottom-nav" id="bottomNav" aria-label="Main navigation">
+      <button class="nav-item active" data-tab="home" aria-current="page"><span class="nav-icon">⌂</span><span>Home</span></button>
+      <button class="nav-item" data-tab="courses"><span class="nav-icon">▤</span><span>Courses</span></button>
+      <button class="nav-item" data-tab="tasks"><span class="nav-icon">✓</span><span>Tasks</span></button>
+      <button class="nav-item" data-tab="profile"><span class="nav-icon">◎</span><span>Profile</span></button>
+    </nav>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div class="modal-backdrop hidden" id="modalBackdrop">
+    <section class="dialog" role="dialog" aria-modal="true" aria-labelledby="dialogTitle" tabindex="-1" id="dialog">
+      <div class="dialog-head"><h2 id="dialogTitle">Dialog</h2><button class="icon-button" id="closeDialog" aria-label="Close dialog">×</button></div>
+      <div id="dialogBody"></div>
+    </section>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
