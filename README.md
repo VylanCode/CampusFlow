@@ -126,3 +126,71 @@ The project is static and can be hosted free on GitHub Pages, Netlify or Cloudfl
 - Onboarding swipe and task swipe are implemented with pointer/touch events; vertical task scrolling is left to the browser.
 - Pull-to-refresh is a local demonstration and does not contact a server.
 - The app uses a Google Fonts stylesheet when online and falls back to system sans-serif fonts when offline.
+
+
+---
+
+## CampusFlow accounts, logo and cloud saving
+
+This version adds a CampusFlow academic-navigation logo, a signup/login screen, editable student profile details, logout, and per-account cloud persistence for tasks, theme, onboarding state and profile information.
+
+### One-time Supabase setup (required for real accounts)
+
+The website uses Supabase Auth and a Supabase database. The account interface is included, but it cannot create real online accounts until you connect your own Supabase project.
+
+1. Create a free project at [https://supabase.com](https://supabase.com).
+2. In the Supabase dashboard, open **Project Settings → API**. Copy the **Project URL** and the **anon/public key**. Never use or publish the `service_role` key.
+3. Open `app.js` and replace these two placeholders near the top:
+
+   ```js
+   const SUPABASE_URL = "YOUR_SUPABASE_PROJECT_URL";
+   const SUPABASE_ANON_KEY = "YOUR_SUPABASE_ANON_KEY";
+   ```
+
+4. In Supabase, open **SQL Editor → New query**, paste and run:
+
+   ```sql
+   create table if not exists public.campusflow_user_data (
+     user_id uuid primary key references auth.users(id) on delete cascade,
+     data jsonb not null default '{}'::jsonb,
+     updated_at timestamptz not null default now()
+   );
+
+   alter table public.campusflow_user_data enable row level security;
+
+   create policy "Users can read their own CampusFlow data"
+   on public.campusflow_user_data for select
+   to authenticated
+   using (auth.uid() = user_id);
+
+   create policy "Users can insert their own CampusFlow data"
+   on public.campusflow_user_data for insert
+   to authenticated
+   with check (auth.uid() = user_id);
+
+   create policy "Users can update their own CampusFlow data"
+   on public.campusflow_user_data for update
+   to authenticated
+   using (auth.uid() = user_id)
+   with check (auth.uid() = user_id);
+   ```
+
+5. In Supabase **Authentication → URL Configuration**, add your deployed website URL to the allowed redirect URLs. For local testing, you can add `http://localhost:5500`.
+6. Save the files and deploy the website using HTTPS. Open it and create an account.
+
+### How the account system works
+
+- Signup requires a name, email and password (minimum 8 characters).
+- Login uses the registered email and password.
+- Supabase handles password hashing, authentication sessions and account security; this website does not store passwords in local storage.
+- If email confirmation is enabled in Supabase, users must confirm their email before logging in.
+- Tasks, profile information and preferences are saved in a row belonging to the signed-in user's ID. Row Level Security prevents users from reading or changing another user's row.
+- The Profile page lets users edit their name, email, matriculation number, group, department and level. Supabase may send a confirmation message when the email address changes.
+- Logout ends the Supabase session.
+
+### Important deployment notes
+
+- Internet access is required for Supabase authentication and cloud saving.
+- The Supabase URL and anon/public key are intended for browser use; database access is protected by the Row Level Security policies above. Never put a service-role secret in `app.js`.
+- If the Supabase credentials or database table are not configured, the app displays a setup message and disables account submission rather than pretending signup succeeded.
+- The project still uses browser local storage as a local cache. Cloud data is loaded for the signed-in account and changes are synchronized to Supabase.
