@@ -136,7 +136,7 @@ This version adds a CampusFlow academic-navigation logo, a signup/login screen, 
 
 ### One-time Supabase setup (required for real accounts)
 
-The website uses Supabase Auth and a Supabase database. The account interface is included, but it cannot create real online accounts until you connect your own Supabase project.
+This deployment is already connected to the Supabase project **campusflow** (`https://bxhapxxnbpdwlpohkjga.supabase.co`): the URL and publishable key are set in `app.js`, and the `campusflow_user_data` table with the Row Level Security policies below has been created. The steps below are only needed if you want to connect a different Supabase project.
 
 1. Create a free project at [https://supabase.com](https://supabase.com).
 2. In the Supabase dashboard, open **Project Settings → API**. Copy the **Project URL** and the **anon/public key**. Never use or publish the `service_role` key.
